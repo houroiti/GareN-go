@@ -2,12 +2,17 @@ function firstNonEmpty(...vals) {
   return vals.find(v => typeof v === 'string' && v.trim().length > 0) || '';
 }
 
+// --- header : fond blanc quand on descend dans la page ---
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
 // --- initialisation carte Leaflet ---
 const map = L.map('map').setView([48.2, -3.0], 8);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  subdomains: 'abcd',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap',
   minZoom: 6,
   maxZoom: 18
 }).addTo(map);
